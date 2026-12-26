@@ -11,7 +11,7 @@ Abra o `index.html` no navegador. Não precisa instalar nada.
 Os textos ficam no objeto `D`, dentro do `index.html`. Cada um segue o formato `[português, inglês]`.
 
 - `jobs`: experiência
-- `ia`, `saas` e `work`: projetos
+- `ia` e `saas`: projetos
 - `about` e `edu`: sobre mim e formação
 
 Para mostrar "Ver código" em um item, coloque o link no fim da linha dele.

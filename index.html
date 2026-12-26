@@ -66,9 +66,6 @@ const D = {
   ia:[
     [['Assistente de Estudos','Study Assistant'],['0 citações inventadas','0 made-up citations'],['IA que responde só com o material do aluno e abre o PDF na página certa. Em 23 perguntas de teste, a busca trouxe o trecho certo em 15 de 15 e a IA recusou as 8 pegadinhas.','AI that answers only from the student’s own material and opens the PDF on the right page. Across 23 test questions, search found the right passage in 15 of 15, and the AI turned down all 8 trick questions.'],'https://github.com/eduardomatheusok-crypto/assistente-estudo-rag']
   ],
-  work:[
-    [['Fit Flow','Fit Flow'],['10 min → menos de 1','10 min → under 1'],['Gestão de uma academia com mais de 100 alunos. Esse é o tempo para achar as mensalidades pendentes.','Management for a gym with over 100 members. That is the time it takes to find overdue payments.']]
-  ],
   /* o primeiro é o início, o segundo é a continuação */
   saas:[
     [['Portal do Galeto','Portal do Galeto'],['3–4 h → 40 min','3–4 h → 40 min'],['O início. Um sistema de pedidos pelo celular feito para um restaurante, que reduziu o tempo para fechar o caixa.','Where it started. A phone ordering system built for one restaurant, which cut the time it takes to close the day’s sales.']],
@@ -92,7 +89,7 @@ function draw() {
   $('main').innerHTML = `<div class="hero"><h1>Eduardo Matheus</h1><p class="lead">${t(D.lead)}</p>
     <div class="links"><a href="https://github.com/eduardomatheusok-crypto">GitHub</a><a href="https://www.linkedin.com/in/eduardo-matheus-b608673b9">LinkedIn</a><a href="mailto:eduardomatheusok@gmail.com">Email</a></div></div>
   <section><h2>${t(D.exp)}</h2>${rows(D.jobs,'')}</section>
-  <section><h2>${t(D.proj)}</h2>${rows(D.ia,'num')}<div class="path">${rows(D.saas,'num')}</div>${rows(D.work,'num')}</section>
+  <section><h2>${t(D.proj)}</h2>${rows(D.ia,'num')}<div class="path">${rows(D.saas,'num')}</div></section>
   <section><h2>${t(D.sobre)}</h2><p class="about">${t(D.about)}</p><p class="edu">${t(D.edu)}</p></section>`;
 }
 $('lang').onclick = () => { L = 1 - L; set('lang', L ? 'en' : 'pt'); draw() };
