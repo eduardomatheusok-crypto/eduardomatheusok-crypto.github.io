@@ -38,14 +38,20 @@ p{text-wrap:pretty}
 
 <style>
 header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:28px;height:56px}
+header .w{display:flex;align-items:center;gap:20px;height:56px}
 header svg{width:30px;height:30px;fill:var(--blue);display:block}
-nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;line-height:44px;color:var(--soft)}nav a:hover{color:var(--blue)}
+.modo{position:relative}.modo>button{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}.modo>button:hover{border-color:var(--blue);color:var(--blue)}
+.modo>button::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.modo>[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.modo div{position:absolute;right:0;top:50px;width:250px;background:#fff;border:2px solid var(--ink);display:none}.modo>[aria-expanded=true]+div{display:block}
+.modo div p{padding:10px 14px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
+.modo div button{display:grid;grid-template-columns:26px 1fr 18px;gap:2px 8px;width:100%;text-align:left;padding:12px 14px;font-size:15px;font-weight:600;align-items:center}.modo div button+button{border-top:1px solid var(--line)}
+.modo div small{grid-column:2/4;font-weight:400;font-size:13px;color:var(--soft);line-height:1.35}.modo svg{width:20px;height:20px;fill:currentColor}.modo div button:hover,.modo div [aria-pressed=true]{color:var(--blue)}.modo div button:hover{background:#eef2fd}
 #lang{width:44px;height:44px;border:1px solid var(--line);font-weight:600;font-size:15px}#lang:hover{border-color:var(--blue);color:var(--blue)}
-@media(max-width:800px){header .w{flex-wrap:wrap;height:auto;gap:0;padding-top:8px}#lang{margin-left:auto}nav{order:3;width:calc(100% + 48px);margin:0 -24px;padding-inline:24px;overflow-x:auto;gap:22px;scrollbar-width:none}nav a{flex:none}html{scroll-padding-top:96px}}
+@media(max-width:800px){header .w{flex-wrap:wrap;height:auto;gap:0;padding-top:8px}.modo{margin-left:auto}#lang{margin-left:10px}nav{order:3;width:calc(100% + 48px);margin:0 -24px;padding-inline:24px;overflow-x:auto;gap:22px;scrollbar-width:none}nav a{flex:none}html{scroll-padding-top:96px}}
 </style>
-<header><div class="w"><a href="#topo" aria-label="Eduardo Matheus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22v-6h6v-6h6V4h8v18z"/></svg></a><nav id="nav"></nav><button id="lang"></button></div></header>
+<header><div class="w"><a href="#topo" aria-label="Eduardo Matheus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22v-6h6v-6h6V4h8v18z"/></svg></a><nav id="nav"></nav><div class="modo" id="modo" ></div><button id="lang"></button></div></header>
 
 <main>
 <style>
@@ -189,6 +195,23 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between
 </style>
 <section class="sec contact" id="contato"><div class="w" id="contact"></div></section>
 </main>
+
+<style>
+#dio{display:none}.dio #dio{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr)}.dio main{display:none}
+.palco{position:sticky;top:57px;height:calc(100svh - 57px);background:var(--blue);overflow:hidden}
+.palco canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s}.palco canvas:active{cursor:grabbing}.palco.ok canvas{opacity:1}
+.palco p{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 48px);background:#fff;padding:9px 14px;font-weight:600;font-size:15px;line-height:1.35}
+.palco .esp{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);background:none;color:#fff;text-align:center;font-size:17px;width:20em}.palco.ok .esp{display:none}
+.txt3{padding:0 clamp(24px,4vw,56px);max-width:680px}
+.txt3 section{padding-block:52px;border-bottom:1px solid var(--line)}.txt3 section:last-child{border:0;padding-bottom:30vh}
+.txt3 section:first-child{min-height:calc(100svh - 57px);display:flex;flex-direction:column;justify-content:center}
+.txt3 h1{font-size:clamp(38px,4.6vw,62px)}.txt3 h2{margin-bottom:16px}.txt3 h3{font-size:19px;margin-top:22px}.txt3 .nm3{font-size:clamp(26px,2.6vw,34px);margin:0}
+.txt3 .l{font-size:19px;line-height:1.5}.txt3 .l+p,.txt3 section>p+p{margin-top:12px}.txt3 .d3{color:var(--soft);font-size:15px;margin-bottom:4px}
+.txt3 .r{color:var(--blue);font-weight:600}.txt3 .res{font-size:18px;font-weight:600;line-height:1.35}.txt3 .t,.txt3 .s3{color:var(--soft)}.txt3 .tags{margin-top:14px}.txt3 .cta{margin-top:26px}
+.txt3 .sub{--c:var(--blue)}.txt3 .sub p+p{margin-top:8px}.txt3 .btn+.d3{margin-top:10px}.txt3 .det{--c:var(--blue)}.txt3 .btn{margin-top:18px}.txt3 .cta .btn{margin:0}.txt3 .sk3{padding-block:12px;border-top:1px solid var(--line)}.txt3 .sk3 b{display:block;margin-bottom:2px}.txt3 .sk3 span{color:var(--soft)}
+@media(max-width:800px){.dio #dio{grid-template-columns:minmax(0,1fr)}.palco{top:96px;height:44svh;z-index:2}.palco p{left:12px;bottom:10px;font-size:14px;padding:6px 11px}.txt3 section:first-child{min-height:0}.dio{scroll-padding-top:calc(96px + 44svh)}.modo div{right:-54px}}
+</style>
+<div id="dio"><div class="palco" id="palco"><canvas id="cena" aria-hidden="true"></canvas><p class="esp" id="esp"></p><p id="faz3" hidden></p></div><div class="txt3" id="txt3"></div></div>
 <footer><div class="w"><span>Recife, Brasil</span><span id="credit"></span></div></footer>
 
 <script>
@@ -315,13 +338,17 @@ const D = {
   an:{q:['O que é idempotente?','What is idempotent?'],a1:['Repetir tem o mesmo','Repeating it has the'],a2:['efeito que fazer 1 vez.','same effect as once.'],pg:['pág. 1','page 1'],ia:['IA','AI'],m:['Mesa','Table'],it:[['Galeto','Chicken'],['Guaraná','Guaraná'],['Farofa','Farofa']],env:['Enviar','Send'],koz:['Cozinha','Kitchen'],conta:['Conta','Bill'],tot:['Total','Total'],pago:['Pago no Pix','Paid by Pix'],fin:['Financeiro do dia','Today’s sales'],fp:[['Pix','Pix'],['Cartão','Card'],['Dinheiro','Cash']],dep:['fecha em 30 a 40 min','closes in 30 to 40 min'],ex:['valores de exemplo','sample amounts'],ap:[['Pedidos','Orders'],['Cozinha','Kitchen'],['Caixa','Till']],tq:['toques','taps'],um:['só 1 passa','only 1 gets in'],tp:['em todos os planos','in every plan'],pl:[['Pequeno','Small'],['Médio','Mid-sized']],me:['plano mensal','monthly plan']},
   talkH:['Vamos construir algo?','Shall we build something?'], copy:['Copiar e-mail','Copy email'], ok:['Copiado','Copied'], no:['Selecione e copie','Select and copy it'],
   credit:['Inspirado no portfólio de <a href="https://alexandreakira.dev">Alexandre Akira</a>, que me ajudou muito no começo.','Inspired by the portfolio of <a href="https://alexandreakira.dev">Alexandre Akira</a>, who helped me a lot early on.'],
+  /* diorama: o que o boneco está fazendo em cada seção */
+  modos:[['classico',['Clássico','Classic'],['Texto e animações','Text and animations']],['diorama',['Diorama','Diorama'],['Meu escritório em 3D','My office in 3D']]], modoL:['Trocar o design','Switch design'], modoT:['Mesmo conteúdo, 2 designs','Same content, 2 designs'], esp:['Montando o escritório...','Setting up the office...'], erro:['Seu navegador não conseguiu abrir o 3D. O design clássico tem o mesmo conteúdo.','Your browser couldn’t open the 3D view. The classic design has the same content.'],
+  atos:{topo:['Oi! Este é o meu escritório. Arraste para girar e clique na TV.','Hi! This is my office. Drag to look around and click the TV.'],contato:['Vamos conversar?','Shall we talk?'],
+    pc:{codigo:['Programando','Coding'],documento:['Escrevendo um documento','Writing a document'],aula:['Estudando','Studying'],testes:['Testando o que fiz','Testing what I made']},note:['Praticando no notebook','Practicing on the laptop'],le:['Lendo um pouco','Reading a bit'],quadro:['Anotando o dia','Jotting down the day'],prateleira:['Escolhendo um livro','Picking a book']},
   sw:['Mudar para inglês','Switch to Portuguese']
 };
 
 /* ===== PÁGINA ===== */
 const $=i=>document.getElementById(i), root=document.documentElement, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let L=0; try{L=localStorage.getItem('lang')==='en'?1:0}catch{}
-let cur=0;
+let cur=0, dio=false, cena3, atoN='';
 const t=a=>a[L], tg=s=>s.split('|')[L]||s.split('|')[0];
 const tags=a=>`<ul class="tags">${a.map(x=>`<li>${tg(x)}</li>`).join('')}</ul>`;
 const det=(d,u,n)=>`<div class="det"><button aria-expanded="false" aria-label="${t(D.more)}: ${n}">${t(D.more)}</button><div class="fold"><div><ul>${d.map(x=>`<li>${t(x)}</li>`).join('')}</ul>${u?`<a href="${u}">${t(D.code)}</a>`:''}</div></div></div>`;
@@ -330,7 +357,9 @@ const core=j=>`<p class="r">${t(j.cargo)}</p><p class="res">${t(j.res)}</p><p cl
 function draw(){
   root.lang=L?'en':'pt-BR'; $('lang').textContent=L?'PT':'EN'; $('lang').ariaLabel=t(D.sw);
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(D[e.dataset.t]));
-  $('nav').innerHTML=D.nav.map(([i,n])=>`<a href="#${i}">${t(n)}</a>`).join('');
+  $('nav').innerHTML=D.nav.map(([i,n])=>`<a href="#${dio?'d-':''}${i}">${t(n)}</a>`).join('');
+  {const ic=['<path d="M2 3h16v4H2zM2 9h10v2H2zM2 13h13v2H2z"/>','<path d="M10 1l8 4.500v9L10 19l-8-4.500v-9zm0 2.300L4.800 6.200 10 9.100l5.200-2.900zM4 8v5.400l5 2.800v-5.400zm12 0l-5 2.800v5.400l5-2.800z"/>'],i=dio?1:0;
+    $('modo').innerHTML=`<button aria-expanded="false" aria-label="${t(D.modoL)}: ${t(D.modos[i][1])}"><svg viewBox="0 0 20 20" aria-hidden="true">${ic[i]}</svg>${t(D.modos[i][1])}</button><div><p>${t(D.modoT)}</p>${D.modos.map(([m,n,d],k)=>`<button data-m="${m}" aria-pressed="${k===i}"><svg viewBox="0 0 20 20" aria-hidden="true">${ic[k]}</svg>${t(n)}<span aria-hidden="true">${k===i?'✓':''}</span><small>${t(d)}</small></button>`).join('')}</div>`} desenhaDio();
   $('hero').innerHTML=`<p class="role">${t(D.role)}</p><p class="now">${t(D.now)}</p><p class="lead">${t(D.lead)}</p>${tags(D.tech)}<div class="cta"><a class="btn a" href="#experiencia">${t(D.see)}</a><a class="btn b" href="#contato">${t(D.talk)}</a></div>`;
   $('about').innerHTML=`<div class="txt"><p class="l">${t(D.about1)}</p><p class="soft">${t(D.about2)}</p></div><div class="faz"><h3>${t(D.fazT)}</h3><ul>${D.faz.map(([n,l])=>`<li><p class="big">${t(n)}</p><p>${t(l)}</p></li>`).join('')}</ul></div>`;
   $('jobs').innerHTML=D.jobs.map(j=>`<article class="job see ${j.cor}"><div class="w"><div class="when"><p class="big">${j.ano}</p><p>${t(j.quando)}</p></div><div class="body"><h3>${j.nome}</h3>${core(j)}${j.sub?`<div class="sub"><h4>${j.sub.nome}</h4>${core(j.sub)}</div>`:''}</div></div></article>`).join('');
@@ -472,7 +501,7 @@ $('bench').onclick=e=>{
 };
 
 /* detalhes e copiar e-mail */
-$('jobs').onclick=e=>{const b=e.target.closest('.det>button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.textContent=t(o?D.less:D.more)};
+$('jobs').onclick=$('txt3').onclick=e=>{const b=e.target.closest('.det>button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.textContent=t(o?D.less:D.more)};
 $('contact').onclick=async e=>{if(e.target.id!=='copy')return;let m=D.ok;try{await navigator.clipboard.writeText(MAIL)}catch{m=D.no}e.target.textContent=t(m);setTimeout(()=>{const c=$('copy');if(c)c.textContent=t(D.copy)},2000)};
 
 /* escada da abertura */
@@ -522,7 +551,41 @@ document.fonts?.ready.then(layLine);
 let io; const watch=()=>document.querySelectorAll('.see:not(.in)').forEach(e=>io.observe(e));
 if('IntersectionObserver' in window&&!calm){root.classList.add('js');io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'})}
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'pt')}catch{}draw();document.querySelectorAll('.see').forEach(e=>e.classList.add('in'))};
-draw(); if(io)watch(); climb();
+
+/* ===== DIORAMA: mesmo conteúdo, com o escritório em 3D ao lado ===== */
+function desenhaDio(){
+  if(!dio)return; const sec=(a,h,id)=>`<section data-ato="${a}" ${id?`id="d-${id}"`:''}>${h}</section>`, lk=(u,n)=>u?`<a class="btn" href="${u}" ${ext}>${n}</a>`:'';
+  const nomes=['bnw','namesa','porto','codelithx'];
+  $('txt3').innerHTML=sec('topo',`<h1>Eduardo Matheus</h1><p class="role">${t(D.role)}</p><p class="now">${t(D.now)}</p><p class="s3">${t(D.lead)}</p>${tags(D.tech)}<div class="cta"><a class="btn a" href="#d-experiencia">${t(D.see)}</a><a class="btn b" href="#d-contato">${t(D.talk)}</a></div>`,'topo')
+  +sec('sobre',`<h2>${t(D.about)}</h2><p class="l">${t(D.about1)}</p><p class="s3">${t(D.about2)}</p>${D.faz.map(([n,l])=>`<h3>${t(n)}</h3><p class="s3">${t(l)}</p>`).join('')}`,'sobre')
+  +D.jobs.map((j,i)=>sec(nomes[i],`${i?'':`<h2>${t(D.exp)}</h2>`}<p class="d3">${j.ano}. ${t(j.quando)}</p><h3 class="nm3">${j.nome}</h3>${core(j)}${j.sub?`<div class="sub"><h4>${j.sub.nome}</h4>${core(j.sub)}</div>`:''}`,i?'':'experiencia')).join('')
+  +sec('formacao',`<h2>${t(D.edu)}</h2>${D.steps.map(([y,c,o,s])=>`<h3>${t(c)}</h3><p class="s3">${t(o)}</p><p><b>${y}.</b> ${t(s)}</p>`).join('')}<h3>${D.extra.nome}</h3><p class="s3">${t(D.extra.onde)}</p><p><b>${t(D.extra.quando)}.</b> ${t(D.extra.st)}</p>`,'formacao')
+  +sec('habilidades',`<h2>${t(D.skills)}</h2>${D.sk.map(([n,l])=>`<div class="sk3"><b>${t(n)}</b><span>${l.map(tg).join(', ')}</span></div>`).join('')}`,'habilidades')
+  +D.pj.map((p,i)=>sec(p.id,`${i?'':`<h2>${t(D.proj)}</h2>`}<h3 class="nm3">${t(p.nome)}</h3><p class="r">${t(p.quem)}</p><p>${t(p.oque)}</p><p><b>${t(p.prova)}</b></p>${tags(p.tags)}${lk(p.link,t(D.gh))||lk(p.site,t(p.nome))}${p.aviso?`<p class="d3">${t(p.aviso)}</p>`:''}`,i?'':'projetos')).join('')
+  +sec('contato',`<h2>${t(D.talkH)}</h2><p class="l"><a href="mailto:${MAIL}">${MAIL}</a></p><div class="cta"><a class="btn a" href="${GH}">GitHub</a><a class="btn b" href="${LI}">LinkedIn</a></div>`,'contato');
+  $('esp').textContent=t(D.esp); atoN=''; qualAto();
+}
+function qualAto(){
+  if(!dio)return; const pq=innerWidth<=800, lim2=pq?96+innerHeight*.44+innerHeight*.2:innerHeight*.5; let a='topo';
+  $('txt3').querySelectorAll('[data-ato]').forEach(s=>{if(s.getBoundingClientRect().top<lim2)a=s.dataset.ato});
+  if(scrollY+innerHeight>=root.scrollHeight-4)a='contato';
+  if(a===atoN)return; atoN=a; $('faz3').hidden=!cena3; cena3?.ato(a);
+}
+addEventListener('scroll',()=>requestAnimationFrame(qualAto),{passive:true});
+async function design(m,ini){
+  const de=dio; dio=m==='diorama'; root.classList.toggle('dio',dio); try{localStorage.setItem('design',m)}catch{}
+  draw(); if(!dio){document.querySelectorAll('.see').forEach(e=>e.classList.add('in'));cena3?.desliga()} if(de!==dio&&!ini)scrollTo({top:0,behavior:'instant'});
+  if(!dio)return;
+  try{
+    if(!window.Diorama)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='diorama.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+    cena3??=await Diorama($('cena'),{t:(a,b)=>L?b:a,legenda:(a,l,n)=>{const x=D.atos[a]||D.atos[l];$('faz3').textContent=t(Array.isArray(x)?x:x[n])}});
+    if(!dio)return; $('palco').classList.add('ok'); atoN=''; qualAto(); cena3.liga();
+  }catch(e){console.error(e);$('esp').textContent=t(D.erro)}
+}
+const menu=o=>$('modo').firstElementChild.setAttribute('aria-expanded',o);
+$('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;if(!m)return menu(b.getAttribute('aria-expanded')!=='true');menu(false);if((m==='diorama')!==dio)design(m);$('modo').firstElementChild.focus()};
+addEventListener('click',e=>{if(!e.target.closest('#modo'))menu(false)}); addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+draw(); if(io)watch(); climb(); try{if(localStorage.getItem('design')==='diorama')design('diorama',1)}catch{}
 }
 </script>
 </body>

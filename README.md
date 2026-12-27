@@ -18,8 +18,14 @@ Os textos ficam no objeto `D`, dentro do `index.html`. Cada um segue o formato `
 
 As animações dos projetos ficam em `film`: o desenho em `svg` e o movimento em `tick`.
 
+## Dois designs
+
+O menu alterna entre **Clássico** e **Diorama**. Os dois usam os mesmos textos do objeto `D`.
+
+O Diorama mostra meu escritório em 3D e fica no `diorama.js`, que só carrega quando esse design é escolhido. Em `ATOS` dá para mudar o que o boneco faz e quais telas passam na TV em cada seção.
+
 ## Feito com
 
-HTML, CSS e JavaScript, em um único arquivo.
+HTML, CSS e JavaScript. O 3D usa [Three.js](https://threejs.org).
 
 Inspirado no portfólio de [Alexandre Akira](https://alexandreakira.dev).
