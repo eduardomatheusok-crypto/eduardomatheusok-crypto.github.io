@@ -70,7 +70,6 @@ h1 span{display:block;overflow:clip;padding:0 .08em .06em 0;width:max-content}h1
 .stairs i{flex:1;background:var(--blue);margin-right:-1px;transform-origin:bottom;animation:grow .7s var(--ease) both}
 @keyframes grow{from{transform:scaleY(0)}}
 #ball{position:absolute;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--ink)}
-.stairs p{position:absolute;right:28px;bottom:24px;width:15em;color:#fff;text-align:right;font-weight:600;line-height:1.35}
 @media(max-width:900px){.hero{display:block;min-height:0}.hero .w{padding-block:44px 28px}.stairs{position:relative;width:100%;height:250px}}
 </style>
 <section class="hero" id="topo">
@@ -225,7 +224,7 @@ const D = {
   lead:['Desenvolvo agentes de IA e sistemas de ponta a ponta, e meço o resultado de cada um.','I build AI agents and end-to-end systems, and I measure the results of each one.'],
   tech:['Java','Spring Boot','TypeScript','Node.js','Express','React','Angular','PostgreSQL'],
   see:['Ver experiência','See experience'], talk:['Falar comigo','Get in touch'],
-  home:['Sou de Escada, Pernambuco. Daí os degraus.','I’m from Escada, Brazil. It means “stairs”.'], again:['Subir a escada de novo','Climb the stairs again'],
+  again:['Subir a escada de novo','Climb the stairs again'],
   about:['Sobre mim','About me'],
   about1:['Software Engineer e estagiário em Engenharia de IA na BNW, com atuação desde 2025, formação técnica em Desenvolvimento de Sistemas e graduação em Análise e Desenvolvimento de Sistemas em andamento. Desenvolvo agentes de IA e sistemas de ponta a ponta que devolvem horas de trabalho a quem usa.','Software Engineer and AI Engineering Intern at BNW, working in the field since 2025, with a technical degree in Systems Development and a degree in Systems Analysis and Development in progress. I build AI agents and end-to-end systems that give hours of work back to the people who use them.'],
   about2:['Liderei uma equipe de 4 na CodelithX e desenvolvi a agente de segurança do CodeGuardian AI, no Porto Digital com a Accenture. Combino backend e frontend com RAG, integração com LLMs e desenvolvimento assistido por IA. Português nativo e inglês intermediário.','I led a team of 4 at CodelithX and developed the security agent for CodeGuardian AI, at Porto Digital with Accenture. I combine backend and frontend with RAG, LLM integration and AI-assisted development. Native Portuguese and intermediate English.'],
@@ -368,7 +367,7 @@ function draw(){
   $('skills').innerHTML=D.sk.map(([n,l],k)=>`<div class="sk see"><div class="hd"><span class="no">${String(k+1).padStart(2,'0')}</span><h3>${t(n)}</h3></div><ul>${l.map((x,i)=>`<li style="--i:${i}">${tg(x)}</li>`).join('')}</ul></div>`).join('');
   $('contact').innerHTML=`<h2>${t(D.talkH)}</h2><div class="mail"><a href="mailto:${MAIL}">${MAIL}</a><button class="btn" id="copy">${t(D.copy)}</button></div><div class="so"><a href="${GH}">GitHub</a><a href="${LI}">LinkedIn</a></div>`;
   $('credit').innerHTML=t(D.credit);
-  $('ball').ariaLabel=t(D.again); $('home').textContent=t(D.home);
+  $('ball').ariaLabel=t(D.again);
   bench(); if(lines.length)layLine();
 }
 
@@ -506,7 +505,7 @@ $('contact').onclick=async e=>{if(e.target.id!=='copy')return;let m=D.ok;try{awa
 
 /* escada da abertura */
 const H=[20,38,56,74,92];
-$('stairs').innerHTML=H.map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.09}s"></i>`).join('')+'<p id="home"></p><button id="ball"></button>';
+$('stairs').innerHTML=H.map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.09}s"></i>`).join('')+'<button id="ball"></button>';
 const ball=$('ball'), at=(x,y)=>({left:x+'%',bottom:y+'%'});
 Object.assign(ball.style,at(90,H[4]));
 function climb(){
@@ -536,7 +535,7 @@ function rollLine(){
   const head=calm?1e6:innerHeight*.62;
   lines.forEach(l=>{
     const s=head-l.j.getBoundingClientRect().top, c=70; let d;
-    if(l.from)d=s-l.from; else if(s<l.a)d=s; else if(s<l.a+c)d=l.a+l.w*(s-l.a)/c; else d=l.a+l.w+(l.h-l.a)*Math.min(1,(s-l.a-c)/(l.h-l.a-c));
+    if(l.from)d=s-l.from; else if(s<l.a)d=s; else if(s<l.a+c)d=l.a+l.w*(s-l.a)/c; else d=l.a+l.w+(l.h-l.a)*Math.min(1,(s-l.a-c)/Math.max(60,l.h-l.a-c)); // o mínimo evita a volta quando a descida final é curta
     d=Math.max(0,Math.min(l.len,d)); l.p.style.strokeDashoffset=l.len-d;
     const q=l.p.getPointAtLength(d),mine=d>0&&(d<l.len||l.last)&&!calm;
     l.bo.setAttribute('cx',q.x);l.bo.setAttribute('cy',q.y);l.bo.setAttribute('opacity',mine?1:0);
